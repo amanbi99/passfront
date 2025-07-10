@@ -16,7 +16,7 @@ def pagination_util(items, page_number=1, page_size=10, **kwargs):
     return page_obj, tuple(p.page_range), p.num_pages  # tuple(p.page_range) b/c dj template wont iterate p.page_range
 
 
-@execute_in_background
+#@execute_in_background
 def send_mail_util(subject, message, html_message, to_list):
     try:
         send_mail(
