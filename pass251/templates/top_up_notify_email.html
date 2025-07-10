@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Top-up Request Status</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+
+  <div style="max-width: 600px; margin: auto; background-color: #ffffff; border-top: 6px solid {{ theme_color }}; padding: 20px; border-radius: 6px;">
+    <h2 style="color: {{ theme_color }};">Top-up Request {{ status_text }}</h2>
+
+    <p>Dear {{ user_full_name }},</p>
+
+    <p>We hope you're doing well. This is to inform you that your top-up request has been <strong style="color: {{ theme_color }};">{{ status_text }}</strong>.</p>
+
+    <table style="width: 100%; margin-top: 15px; font-size: 14px;">
+      <tr>
+        <td style="padding: 6px 0;"><strong>Transaction Source:</strong></td>
+        <td style="padding: 6px 0;">{{ transaction_source }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 0;"><strong>Transaction ID:</strong></td>
+        <td style="padding: 6px 0;">{{ Txn_id }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 0;"><strong>Amount:</strong></td>
+        <td style="padding: 6px 0;">{{ amount }}</td>
+      </tr>
+    </table>
+
+    <p style="margin-top: 20px;">If you have any questions or need assistance, feel free to reach out. We're always here to help!</p>
+
+    <div style="margin-top: 30px; text-align: center;">
+      <a href="https://pass251.com" style="display: inline-block; background-color: {{ theme_color }}; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Go to Website</a>
+      <p style="margin-top: 10px;">
+        Contact us on Telegram: <a href="https://t.me/pass251" style="color: {{ theme_color }};">t.me/pass251</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

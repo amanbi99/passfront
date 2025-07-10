@@ -1,0 +1,41 @@
+  <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Transaction Approval Request</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
+  <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <h2 style="color: #333333;">Hello {{ username }},</h2>
+    <p>You are receiving this email regarding a transaction that requires your action.</p>
+    
+    <table style="width: 100%; margin: 20px 0; border-collapse: collapse;">
+      <tr>
+        <td style="padding: 8px; font-weight: bold;">Email:</td>
+        <td style="padding: 8px;">{{ email }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-weight: bold;">Transaction Source:</td>
+        <td style="padding: 8px;">{{ transaction_source }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-weight: bold;">Transaction ID:</td>
+        <td style="padding: 8px;">{{ Txn_id }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-weight: bold;">Amount:</td>
+        <td style="padding: 8px;">{{ amount }}</td>
+      </tr>
+    </table>
+
+    <p>Please choose one of the following actions:</p>
+
+    <div style="margin-top: 30px; text-align: center;">
+      <a href="{{ accept_link }}" style="background-color: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-right: 10px;">Accept</a>
+      <a href="{{ decline_link }}" style="background-color: #dc3545; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px;">Decline</a>
+    </div>
+
+    <p style="margin-top: 40px; color: #666;">If you were not expecting this email, please ignore it.</p>
+  </div>
+</body>
+</html>

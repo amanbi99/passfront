@@ -1,0 +1,256 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} {{ title }} {% endblock %}
+{% block body %}
+
+<div class="card col-10  align-self-center mx-auto mt-5">
+  <div class="card-body">
+    <div class="card-title">
+        <h3>{{ title }}</h3>
+
+    </div>
+
+        {% if message %}
+            <div class="text-danger">
+                {%for field_name, errors in message %}
+                    <ul>
+                        <li>{{ field_name }}:
+                            <ul>
+                        {% for error in errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                            </ul>
+                        </li>
+                    </ul>
+                {% endfor %}
+                        
+            </div>
+        {% endif %}
+
+
+
+        <form  class="row g-3 p-2" action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">1. Site Selection</legend>
+                
+
+                <div class="row g-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.site}}
+                        <label for="id_site">Application Site<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">2. Personal Detail</legend>
+                <div class="row g-2 mb-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.first_name }}
+                        <label for="id_first_name">First Name<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.middle_name }}
+                        <label for="id_middle_name">Father Name<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.last_name }}
+                        <label for="id_last_name">Grand Father Name<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="row g-2 mb-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.geez_first_name }}
+                        <label for="id_geez_first_name">ስም (In Amharic)<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.geez_middle_name }}
+                        <label for="id_geez_middle_name">የአባት ስም (In Amharic)<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.geez_last_name }}
+                        <label for="id_geez_last_name">የአያት ስም (In Amharic)<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2 d-flex align-items-center">
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.birth_place }}
+                        <label for="id_birth_place">Birth Place<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.birth_date }}
+                        <label for="id_birth_date">Birth Date<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-check form-switch">
+                        <label class="form-check-label" for="id_under_18" role='button'>Is Under 18 Years Old?</label>
+                        {{ form.under_18 }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.phone_number }}
+                        <label for="id_phone_number">Phone Number (09........)<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.email }}
+                        <label for="id_email">Email</label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                        {{form.birth_certificate_number }}
+                        <label for="id_birth_certificate_number">Birth Certificate Unique Id</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.gender}}
+                        <label for="id_gender">Gender<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.marital_status}}
+                        <label for="id_marital_status">Marital Status<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    
+                </div>
+            </fieldset>
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">3. Address</legend>
+                <div class="row g-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.address_region}}
+                        <label for="id_gender">Address Region<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.address_city}}
+                        <label for="id_address_city">Adress City<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    
+                </div>
+            </fieldset>
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">4. Passport Info</legend>
+
+                <div class="row g-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.passport_size}}
+                        <label for="id_passport_size">Passport Page No.(Requested)<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    
+                </div>
+            </fieldset>
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">5. Attachment</legend>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <label for="id_id_card" role='button'>Valid Applicant/Guardian ID<b class="text-danger">*</b></label>
+                        <div class="input-group ">
+                            {{form.id_card}}
+                            <label class="input-group-text" role='button' for="id_id_card">{%if title == "Edit Application"%}Change{%else%}Upload{%endif%}</label>
+                        </div>
+                        {%if title == "Edit Application" and not form.id_card.errors%}
+                        <label ><super class="text-success fw-1"><i class="fa-solid fa-check-circle"></i> Document Received!</super></label>
+                        {%endif%}
+                    </div>
+
+                    
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <label for="id_birth_certificate" role='button'>Authenticated Birth Certificate<b class="text-danger">*</b></label>
+                        <div class="input-group">
+                        {{form.birth_certificate}}
+                        <label class="input-group-text" role='button' for="id_birth_certificate">{%if title == "Edit Application"%}Change{%else%}Upload{%endif%}</label>
+                        </div>
+                        {%if title == "Edit Application" and not form.birth_certificate.errors%}
+                        <label ><super class="text-success fw-1"><i class="fa-solid fa-check-circle"></i> Document Received!</super></label>
+                        {%endif%}
+                    </div>
+                    
+                </div>
+            </fieldset>
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">6. Payment Info</legend>
+
+                <div class="row g-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.payment_method}}
+                        <label for="id_payment_method">Choose Payment Method<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                    
+                </div>
+            </fieldset>
+
+
+
+
+            <div class="col-12 ms-0">
+                <button class="btn btn-primary me-2" type="submit" value="submit"><i class="fa-solid  fa-save"></i> Save</button>
+                <button class="btn btn-outline-warning me-2" type="reset" value="reset"><i class="fa-solid fa-undo"></i> Reset</button>
+                 <a href="{% url 'pass251:index'%}" class="btn btn-outline-danger "><i class="fa-solid  fa-times"></i> Cancel</a>
+            </div>
+        </form>
+
+
+
+  </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_home');
+    });
+
+    </script>
+{% endblock %}

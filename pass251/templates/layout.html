@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Title{% endblock %}</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'images/site.webmanifest' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="{% static 'css/theme.css' %}" rel="stylesheet">
+    <link href="{% static 'css/main.css' %}" rel="stylesheet">
+    {% block css %}
+    {% endblock %}
+    <script src="https://kit.fontawesome.com/08bf395cd4.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+        {% if messages %}
+          <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 999">
+
+            {% for d_message in messages %}
+
+            <div class="toast align-items-center text-white {% if d_message.tags == "success" %} bg-success {% elif d_message.tags == "warning"  %} bg-warning {%else%} bg-danger {%endif%} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-animation="true" data-bs-delay="10000" data-bs-autohide="true">
+              <div class="d-flex">
+                <div class="toast-body">
+                  <strong><i class="fs-5 fa-solid {% if d_message.tags == "success" %} fa-check-circle {% elif d_message.tags == "warning"  %} fa-exclamation-circle {%else%} fa-times-circle {%endif%}"></i></strong> {{ d_message | safe }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+
+            {% endfor %}
+
+            
+
+          </div>
+
+
+       {%endif%}
+
+        <nav class="navbar  border-bottom navbar-expand-md bg-body-tertiary">
+            <div class="container-fluid">
+                    <a class="navbar-brand" href="{% url 'pass251:index' %}">
+                        <img src="{% static 'img/251logo1.png' %}" alt="pass251" class="img-rounded" width="40">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                      <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                      <ul class="navbar-nav nav-underline me-auto mb-2 mb-lg-0">
+                           {% if user.is_authenticated %}
+                               <li class="nav-item">
+                                  <a class="nav-link" id="nav_home" aria-current="page" href="{% url 'pass251:index' %}"><span><i class="fa-solid fa-home"></i></span> Pending Apps</a>
+                                </li>
+                                <li class="nav-item">
+                                  <a class="nav-link" id="nav_submitted" href="{% url 'pass251:submitted' %}"><span><i class="fa-solid fa-star"></i></span> <span class="position-relative">Submitted Apps
+                                     {% if user.submit_count %}
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                      {{ user.submit_count }}
+                                      <span class="visually-hidden">New submitted applications</span>
+                                    </span>
+                                    {% endif %}
+
+                                  </span> </a>
+                                    
+
+                                </li>
+                                <li class="nav-item">
+                                  <a class="nav-link" id="nav_top_up" href="{% url 'pass251:top_up' %}"><span><i class="fa-solid fa-credit-card-alt"></i></span> Top up Balance</a>
+                                </li>
+                            {% else %}
+                               <li class="nav-item">
+                                  <a class="nav-link " id="nav_login" aria-current="page" href="{% url 'pass251:login' %}"><span><i class="fa-solid fa-lock-open"></i></span> Login</a>
+                                </li>
+                                <li class="nav-item">
+                                  <a class="nav-link" id="nav_register" href="{% url 'pass251:register' %}"><span><i class="fa-solid fa-user-plus"></i></span> Register</a>
+                                </li>
+                            {% endif %}
+
+                      </ul>
+                    {% if user.is_authenticated %}
+                      <div class="nav-item dropdown me-3">
+                          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span><i class="fa-solid fa-user"></i></span> {{ user.username }}
+                          </a>
+                          <ul class="dropdown-menu dropdown-menu-lg-end">
+                            <li><a class="dropdown-item" id="nav_balance" href="{% url 'pass251:top_up' %}"><span><i class="fa-solid fa-dollar"></i></span> {{user.balance}} Birr </a></li>
+                            <li><a class="dropdown-item" id="nav_change_password" href="{% url 'pass251:change_password' %}"><span><i class="fa-solid  fa-key"></i></span> Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'pass251:logout' %}"><span><i class="fa-solid fa-lock"></i></span> Logout</a></li>
+                          </ul>
+                        </div>
+
+                        <div class="form-check form-switch float-end">
+                          <input class="form-check-input" type="checkbox" id="darkModeSwitch" >
+
+                       </div>
+                    {% endif %}
+                    </div>
+            </div>
+        </nav>
+
+    <div class="container-fluid pt-2" style="min-height: 80vh;">
+
+        {% block body %}
+        {% endblock %}
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block js %}
+    {% endblock %}
+
+    <script> document.addEventListener('DOMContentLoaded', function (){
+      var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+      var toastList = toastElList.map(function (toastEl) {
+        return new bootstrap.Toast(toastEl)
+      })
+      toastList.forEach(function (toast, index) {
+          setTimeout(function () {
+                  toast.show();
+              }, index * 3000);
+
+        // toast.show();
+      });
+    
+    });</script>
+</body>
+</html>

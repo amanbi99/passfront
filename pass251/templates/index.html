@@ -1,0 +1,68 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+<div class="card mt-xxl-3">
+      <div class="card-header d-flex">
+        <h5>{{ page.paginator.count }} Pending applications</h5>
+        {% if has_balance %}
+        <a href="{% url 'pass251:new_app' %}" class="btn btn-primary ms-auto"><i class="fa-solid  fa-plus"></i> New Application</a>
+        {% else %}
+        <a href="{% url 'pass251:top_up' %}" class="btn btn-primary ms-auto"><i class="fa-solid fa-dollar"></i> Top-up Balance</a>
+        {% endif %}
+      </div>
+      
+      <div class="card-body">
+          {% for applicant in page.object_list %}
+          <div class="card m-xxl-1 mb-1" >
+              <div class="card-header d-flex">
+                  <h5 >{{ applicant.first_name }} {{ applicant.middle_name }} {{ applicant.last_name }}</h5>
+                   <div class="ms-auto fw-light" >Gender: {{ applicant.gender }}</div>
+                   <div class="ms-auto fw-light" >Birthdate: {{ applicant.birth_date }}</div>
+                  <div class="ms-auto fw-light" >Birth place: {{ applicant.birth_place }}</div>
+                 
+                   
+              </div>
+
+              <div class="card-body row">
+                <div class="col-sm-6 col-md-4">Application type: New</div>
+                <div class="col-sm-6 col-md-4">Application site: {{ applicant.site }}</div>
+                <div class="col-sm-6 col-md-4">Passport size: {{ applicant.passport_size }} pages</div>
+                <div class="col-sm-6 col-md-4">Phone no: {{ applicant.phone_number }}</div>
+
+              {% if applicant.email %}
+                  <div class="col-sm-6 col-md-4">email: {{ applicant.email }}</div>
+              {% endif %}
+                <div class="col-sm-6 col-md-4">Posted on: {{ applicant.created_at }}</div>
+                <div class="col">
+                    <a href="{% url 'pass251:edit_app' app_id=applicant.id %}" class="btn btn-primary float-end"><i class="fa-solid fa-pencil"></i> Edit</a>
+
+                </div>
+
+
+             </div>
+          </div>
+          {% endfor %}
+          <nav aria-label="pagination">
+              <ul class="pagination pagination-sm justify-content-end m-xxl-1">
+                <li class="page-item {% if not page.has_previous %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'pass251:index'  %}{% if not page.has_previous %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.previous_page_number}}  {% endif %}">Previous</a>
+                </li>
+
+                {% for i in page_range %}
+                    <li class="page-item {% if i == page.number %}active" aria-current="page {% endif %}">
+                        <a class="page-link" href="{% url 'pass251:index' %}?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+
+                <li class="page-item {% if not page.has_next %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'pass251:index' %}{% if not page.has_next %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.next_page_number}}  {% endif %}">Next</a>
+                </li>
+              </ul>
+          </nav>
+      </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_home')});</script>
+{% endblock %}

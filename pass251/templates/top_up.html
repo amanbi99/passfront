@@ -1,0 +1,123 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} {{ title }} {% endblock %}
+{% block body %}
+
+<div class="card col-10  align-self-center mx-auto mt-5">
+  <div class="card-body">
+    <div class="card-title">
+        <h3>{{ title }}</h3>
+
+    </div>
+
+        {% if message %}
+            <div class="text-danger">
+                {%for field_name, errors in message %}
+                    <ul>
+                        <li>{{ field_name }}:
+                            <ul>
+                        {% for error in errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                            </ul>
+                        </li>
+                    </ul>
+                {% endfor %}
+                        
+            </div>
+        {% endif %}
+
+
+
+        <form  class="row g-3 p-2" action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">1.Payment Steps</legend>
+                <div class="row g-2 mb-2">
+                    <div class="col-12 ">
+                        
+                        1. Transfer the desired amount using the details bellow.<br>
+                        &nbsp;&nbsp;Beneficiary Name: <strong>Amanuel Berhanu</strong> <br>
+                        &nbsp;&nbsp;CBE Mobile Banking Account: <strong>1000233170279</strong> <br>
+                        &nbsp;&nbsp;CBE Birr: <strong>0912142094</strong> <br>
+                        &nbsp;&nbsp;Tele Birr: <strong>0912142094</strong> <br>
+                        <strong class="text-danger">Warning:</strong> Make sure you transfer the money using the same Payment Platfrom as the one you choose above. i.e CBE Mobile Banking to CBE Mobile Banking, CBE Birr to CBE Birr, or Tele Birr to Tele Birr</strong>.<br><br>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-12">
+                        2. After the transfer, please fill the form below with the transaction details.
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-12">
+                        3. Wait till your transaction is approved<br>
+                        &nbsp;&nbsp;<strong>Note:</strong> approval might take 0-8 hours depending on the time of deposit</strong>.<br>
+                        &nbsp;&nbsp;<strong>Note:</strong> If you have any questions, please contact us on telegram <a href="https://t.me/pass251" target="_blank">@pass251</a>
+                        
+                    </div>
+                </div>
+            </fieldset>
+
+
+            <fieldset class="border p-2 bg-body-tertiary rounded">
+                <legend  class="w-auto">1.Payment</legend>
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.amount }}
+                        <label for="id_amount">Amount in Birr<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.transaction_source }}
+                        <label for="id_transaction_source">Payment Method<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-8 col-md-6 col-lg-4">
+                        <div class="form-floating">
+                        {{form.tr_id }}
+                        <label for="id_tr_id">Transaction Number/Txn ID<b class="text-danger">*</b></label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            
+
+
+
+
+            <div class="col-12 ms-0">
+                <button class="btn btn-primary me-2" type="submit" value="submit"><i class="fa-solid fa-dollar"></i> Pay</button>
+                <button class="btn btn-outline-warning me-2" type="reset" value="reset"><i class="fa-solid fa-undo"></i> Reset</button>
+                 <a href="{% url 'pass251:index'%}" class="btn btn-outline-danger "><i class="fa-solid  fa-times"></i> Cancel</a>
+            </div>
+        </form>
+
+
+
+  </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_top_up');
+    });
+
+    </script>
+{% endblock %}
