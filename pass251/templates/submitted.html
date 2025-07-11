@@ -4,7 +4,7 @@
 {% block body %}
 <div class="card mt-xxl-3">
       <div class="card-header d-flex">
-        <h5>{{ page.paginator.count }} Submitted Applications</h5>
+        <h5>Submitted Applications</h5>
         {% if has_balance %}
         <a href="{% url 'pass251:new_app' %}" class="btn btn-primary ms-auto"><i class="fa-solid  fa-plus"></i> New Application</a>
         {% else %}
@@ -26,6 +26,10 @@
 
               <div class="card-body row">
                 <div class="col-sm-6 col-md-4">Application type: New</div>
+                <div class="col-sm-6 col-md-4">Order No: {{ applicant.order_no }}</div>
+                <div class="col-sm-6 col-md-4">Payment Method: {{ applicant.get_payment_method_display }}</div>
+                <div class="col-sm-6 col-md-4">Application No: {{ applicant.app_no }}</div>
+                <div class="col-sm-6 col-md-4">Submitted At: {{ applicant.submitted_at }}</div>
                 <div class="col-sm-6 col-md-4">Application site: {{ applicant.site }}</div>
                 <div class="col-sm-6 col-md-4">Passport size: {{ applicant.passport_size }} Pages</div>
                 <div class="col-sm-6 col-md-4">Phone no: {{ applicant.phone_number }}</div>
@@ -33,10 +37,7 @@
               {% if applicant.email %}
                   <div class="col-sm-6 col-md-4">email: {{ applicant.email }}</div>
               {% endif %}
-                <div class="col-sm-6 col-md-4">Order No: {{ applicant.order_no }}</div>
-                <div class="col-sm-6 col-md-4">Payment Method: {{ applicant.get_payment_method_display }}</div>
-                <div class="col-sm-6 col-md-4">Application No: {{ applicant.app_no }}</div>
-                <div class="col-sm-6 col-md-4">Submitted At: {{ applicant.submitted_at }}</div>
+                
 
              </div>
           </div>

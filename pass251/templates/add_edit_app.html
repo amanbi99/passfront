@@ -29,7 +29,7 @@
 
 
 
-        <form  class="row g-3 p-2" action="" method="post" enctype="multipart/form-data">
+        <form  class="row g-3 p-1" action="" method="post" enctype="multipart/form-data">
             {% csrf_token %}
             <fieldset class="border p-2 bg-body-tertiary rounded">
                 <legend  class="w-auto">1. Site Selection</legend>
@@ -231,10 +231,19 @@
 
 
 
-            <div class="col-12 ms-0">
-                <button class="btn btn-primary me-2" type="submit" value="submit"><i class="fa-solid  fa-save"></i> Save</button>
-                <button class="btn btn-outline-warning me-2" type="reset" value="reset"><i class="fa-solid fa-undo"></i> Reset</button>
-                 <a href="{% url 'pass251:index'%}" class="btn btn-outline-danger "><i class="fa-solid  fa-times"></i> Cancel</a>
+            <div class="row col-sm-8 col-md-6 col-lg-4 g-2 ">
+                <div class="col"> 
+                    <button class="btn btn-primary" type="submit" value="submit"><i class="fa-solid  fa-save"></i> Save</button>    
+                </div>
+                <div class="col"> 
+                    <button class="btn btn-outline-warning" type="reset" value="reset"><i class="fa-solid fa-undo"></i> Reset</button>
+                </div>
+                <div class="col"> 
+                     <a href="{% url 'pass251:index'%}" class="btn btn-outline-danger"><i class="fa-solid  fa-times"></i> Cancel</a>
+                </div>
+                
+                
+                
             </div>
         </form>
 

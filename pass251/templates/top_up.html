@@ -29,7 +29,7 @@
 
 
 
-        <form  class="row g-3 p-2" action="" method="post" enctype="multipart/form-data">
+        <form  class="row g-3 p-1" action="" method="post" enctype="multipart/form-data">
             {% csrf_token %}
 
             <fieldset class="border p-2 bg-body-tertiary rounded">
@@ -38,8 +38,8 @@
                     <div class="col-12 ">
                         
                         1. Transfer the desired amount using the details bellow.<br>
-                        &nbsp;&nbsp;Beneficiary Name: <strong>Amanuel Berhanu</strong> <br>
-                        &nbsp;&nbsp;CBE Mobile Banking Account: <strong>1000233170279</strong> <br>
+                        &nbsp;&nbsp;Name: <strong>Amanuel Berhanu</strong> <br>
+                        &nbsp;&nbsp;CBE Account: <strong>1000233170279</strong> <br>
                         &nbsp;&nbsp;CBE Birr: <strong>0912142094</strong> <br>
                         &nbsp;&nbsp;Tele Birr: <strong>0912142094</strong> <br>
                         <strong class="text-danger">Warning:</strong> Make sure you transfer the money using the same Payment Platfrom as the one you choose above. i.e CBE Mobile Banking to CBE Mobile Banking, CBE Birr to CBE Birr, or Tele Birr to Tele Birr</strong>.<br><br>
@@ -64,7 +64,7 @@
 
 
             <fieldset class="border p-2 bg-body-tertiary rounded">
-                <legend  class="w-auto">1.Payment</legend>
+                <legend  class="w-auto">2.Payment Info</legend>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-8 col-md-6 col-lg-4">
                         <div class="form-floating">
@@ -98,10 +98,16 @@
 
 
 
-            <div class="col-12 ms-0">
-                <button class="btn btn-primary me-2" type="submit" value="submit"><i class="fa-solid fa-dollar"></i> Pay</button>
-                <button class="btn btn-outline-warning me-2" type="reset" value="reset"><i class="fa-solid fa-undo"></i> Reset</button>
-                 <a href="{% url 'pass251:index'%}" class="btn btn-outline-danger "><i class="fa-solid  fa-times"></i> Cancel</a>
+            <div class="row col-sm-8 col-md-6 col-lg-4 g-2 ">
+                <div class="col">
+                    <button class="btn btn-primary" type="submit" value="submit"><i class="fa-solid fa-dollar"></i> Save</button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-outline-warning" type="reset" value="reset"><i class="fa-solid fa-undo"></i> Reset</button>
+                </div>
+                <div class="col">
+                    <a href="{% url 'pass251:index'%}" class="btn btn-outline-danger "><i class="fa-solid  fa-times"></i> Cancel</a>
+                </div>
             </div>
         </form>
 
