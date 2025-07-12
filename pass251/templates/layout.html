@@ -103,10 +103,25 @@
             </div>
         </nav>
 
-    <div class="container-fluid pt-2" style="min-height: 80vh;">
+    <div class="container-fluid pt-2 d-flex flex-column " style="min-height: 92vh;">
 
         {% block body %}
         {% endblock %}
+        <footer class="d-flex mt-auto flex-wrap justify-content-between align-items-center py-3 mt-4 border-top"> 
+          <div class="col-md-4 mx-auto d-flex align-items-center"> 
+            <a href="{% url 'pass251:index' %}" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Bootstrap"> 
+             <img src="{% static 'img/251logo1.png' %}" alt="pass251" class="img-rounded" width="30"> 
+            </a> <span class="mb-3 mb-md-0 text-body-secondary">&copy; 2025 Pass251</span> 
+          </div> 
+          <ul class="nav mx-auto col-md-4 justify-content-end list-unstyled d-flex"> 
+            <li class="ms-1"><a class="text-body-secondary"href="mailto:tech@pass251.com" aria-label="Email">
+              <span><i class="fa-solid fa-at"></i></span> tech@pass251.com</a>
+            </li> 
+            <li class="ms-3"><a class="text-body-secondary" href="https://t.me/pass251" aria-label="Telegram">
+              <span><i class="fa-solid fa-paper-plane"></i></span> @pass251</a>
+            </li> 
+          </ul> 
+        </footer>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{% static 'js/theme.js' %}"></script>
