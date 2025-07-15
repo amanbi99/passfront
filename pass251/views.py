@@ -164,7 +164,7 @@ def new_app(request):
             messages.add_message(request, messages.ERROR, 'Application submission failed! Please check the form errors.')
             return render(request, "add_edit_app.html", {
                 'form': form,
-                'message': form.errors,
+                'message': form.verbose_errors.items(),
                 'title': "New Application",
             })
 

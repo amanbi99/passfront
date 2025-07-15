@@ -39,7 +39,7 @@ DEBUG = env("DEBUG")
 
 
 if env("ENV", default="dev") == "pro":
-    ALLOWED_HOSTS = ["pass251.com"]
+    ALLOWED_HOSTS = ["pass251.com", "www.pass251.com"]
 else:
     ALLOWED_HOSTS = ['*']
 
