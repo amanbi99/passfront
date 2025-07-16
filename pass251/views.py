@@ -208,7 +208,7 @@ def edit_app(request, app_id):
 @login_required
 def top_up(request):
     user = User.objects.get(id=request.user.id)
-
+    config = Config.objects.first()
     if request.method == "POST":
         form =TransactionForm(request.POST)
         if form.is_valid():
@@ -241,11 +241,15 @@ def top_up(request):
             'form': form,
             'message': form.verbose_errors.items(),
             'title': "Top up Balance",
+            'price_per_app': config.price_per_app,
+            'min_deposit': config.min_deposit,
         })
 
     return render(request, "top_up.html", {
         'form': TransactionForm(),
         'title': "Top up Balance",
+        'price_per_app': config.price_per_app,
+        'min_deposit': config.min_deposit,
     })
 
 
